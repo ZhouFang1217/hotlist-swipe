@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7fc">
+  <title>热榜一划 · 知乎黑客松交互原型</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="assets/liu-kanshan-poses.png" as="image">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="question-panel.css">
+  <link rel="stylesheet" href="tutorial.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#deck">跳到今日牌组</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
+        <span>热榜一划</span>
+      </div>
+      <span class="header-caption">知乎热榜 · 交互原型</span>
+      <button id="show-tutorial" class="rules-trigger" type="button">看玩法</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <header class="intro">
+      <h1>今日热榜，<strong>你怎么看？</strong></h1>
+      <p class="lede">刷今日热榜，<br class="desktop-break">对评论里的看点表个态。</p>
+    </header>
+
+    <section id="deck" class="deck" aria-labelledby="deck-title">
+      <div class="deck-header">
+        <h2 id="deck-title"><span id="deck-label">今日牌组</span> <span id="deck-date" class="deck-date"></span></h2>
+        <p id="step-label" class="step-label"></p>
+      </div>
+      <div id="progress" class="progress" aria-hidden="true"></div>
+
+      <div class="deck-body">
+        <div id="prompt-view" class="view" hidden>
+          <div class="card-stack" id="card-stack">
+            <div class="vote-backdrop vote-backdrop-skip" aria-hidden="true">
+              <span class="backdrop-arrow">↑</span><span class="backdrop-word">跳过</span>
+            </div>
+            <div class="vote-backdrop vote-backdrop-agree" aria-hidden="true">
+              <span class="backdrop-arrow">←</span><span class="backdrop-word">赞同</span>
+              <span class="backdrop-mascot">
+                <span class="mascot-art pose-art" data-pose="agree"></span>
+                <span class="mascot-art pose-art pose-confirm" data-pose="confirm"></span>
+                <span class="mascot-spark"></span>
+              </span>
+              <span class="backdrop-confirm"><span class="backdrop-check">✓</span> 已记下</span>
+            </div>
+            <div class="vote-backdrop vote-backdrop-disagree" aria-hidden="true">
+              <span class="backdrop-arrow">→</span><span class="backdrop-word">反对</span>
+              <span class="backdrop-mascot">
+                <span class="mascot-art pose-art" data-pose="disagree"></span>
+                <span class="mascot-art pose-art pose-confirm" data-pose="confirm"></span>
+                <span class="mascot-spark"></span>
+              </span>
+              <span class="backdrop-confirm"><span class="backdrop-check">✓</span> 已记下</span>
+            </div>
+            <article id="topic-card" class="topic-card" tabindex="0" aria-labelledby="topic-title" aria-describedby="gesture-instructions" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp">
+              <div id="card-cover" class="card-cover">
+                <img id="cover-photo" class="cover-photo" alt="" decoding="async" referrerpolicy="no-referrer" draggable="false" hidden>
+                <span id="cover-index" class="cover-index"></span>
+                <span id="cover-caption" class="cover-caption" hidden></span>
+              </div>
+              <div id="card-content" class="card-content">
+                <p id="topic-category" class="card-category"></p>
+                <h3 id="topic-title" tabindex="-1"></h3>
+                <p id="lead-meta" class="lead-meta" hidden></p>
+                <p id="topic-context" class="topic-context"></p>
+              </div>
+              <div id="tutorial-card" class="tutorial-card" hidden>
+                <div class="tutorial-head">
+                  <p class="tutorial-kicker">新手引导</p>
+                  <h3 id="tutorial-title">滑一张，试试看</h3>
+                </div>
+                <div class="tutorial-map" aria-hidden="true">
+                  <span class="tutorial-way tutorial-skip"><b>↑</b><span>跳过</span></span>
+                  <span class="tutorial-way tutorial-agree"><b>←</b><span>赞同</span></span>
+                  <img class="tutorial-mascot" src="assets/liu-kanshan.png" width="403" height="560" alt="" draggable="false">
+                  <span class="tutorial-way tutorial-disagree"><b>→</b><span>反对</span></span>
+                </div>
+                <p class="tutorial-copy">随便试一个方向，练习不计票。</p>
+              </div>
+            </article>
+            <span class="gesture-mascot" aria-hidden="true">
+              <span class="gesture-mascot-art pose-art" data-pose="agree"></span>
+              <span class="gesture-mascot-art pose-art" data-pose="disagree"></span>
+            </span>
+          </div>
+
+          <p class="sr-only" id="gesture-instructions">向左拖或按左方向键赞同，向右拖或按右方向键反对，向上拖或按上方向键跳过。</p>
+          <button id="tutorial-start" class="tutorial-start" type="button" hidden>开始刷卡 <span aria-hidden="true">→</span></button>
+
+          <div class="utility-row" id="topic-actions">
+            <a id="prompt-source" class="text-button" target="_blank" rel="noopener noreferrer">先看知乎讨论 <span aria-hidden="true">↗</span></a>
+            <button id="retry-topic" class="text-button" type="button" hidden>重试回答</button>
+            <button id="skip-topic" class="text-button" type="button">暂不表态 <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+
+        <div id="result-view" class="view" hidden>
+          <article class="result-card" aria-labelledby="result-heading">
+            <header class="result-header">
+              <p id="choice-tag" class="choice-tag"></p>
+              <p id="result-topic" class="result-topic"></p>
+              <button id="undo-vote" class="text-button undo-vote" type="button"><span aria-hidden="true">↶</span> 撤回</button>
+            </header>
+            <div class="result-content">
+              <div class="vote-reward">
+                <span class="reward-icon" aria-hidden="true">✓</span>
+                <p id="reward-title" class="reward-title"></p>
+                <span class="reward-mascot" aria-hidden="true">
+                  <span class="reward-mascot-art pose-art" data-pose="confirm"></span>
+                  <span class="reward-spark"></span>
+                </span>
+              </div>
+              <h3 id="result-heading" tabindex="-1" aria-describedby="reward-title"></h3>
+              <p id="result-caption" class="result-caption"></p>
+            </div>
+          </article>
+          <div class="result-actions">
+            <a id="result-source" class="secondary-button" target="_blank" rel="noopener noreferrer">知乎原帖 <span aria-hidden="true">↗</span></a>
+            <button id="next-topic" class="primary-button" type="button">下一张 <span aria-hidden="true">→</span></button>
+          </div>
+          <a id="question-jump" class="question-jump" href="#question-panel" hidden>查看知乎问题 <span aria-hidden="true">↓</span></a>
+        </div>
+
+        <div id="complete-view" class="view" hidden>
+          <article class="complete-card" aria-labelledby="complete-heading">
+            <div class="complete-mark" aria-hidden="true">✓</div>
+            <h3 id="complete-heading" tabindex="-1">今日牌组已读完</h3>
+            <p id="complete-count"></p>
+            <p id="complete-note" class="complete-note">明天再来看新的热榜议题。</p>
+          </article>
+          <div class="result-actions">
+            <button id="restart-deck" class="secondary-button" type="button">重玩今日牌组</button>
+            <a class="primary-button" href="https://www.zhihu.com/hot" target="_blank" rel="noopener noreferrer">浏览知乎热榜 <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <section id="feed-status" class="complete-card feed-status" aria-labelledby="feed-status-title" hidden>
+          <h3 id="feed-status-title" tabindex="-1">正在读取今天的知乎热榜</h3>
+          <p id="feed-status-detail" role="status"></p>
+          <form id="credential-form" class="credential-form" hidden>
+            <label for="zhihu-secret">知乎 Access Secret</label>
+            <input id="zhihu-secret" type="password" autocomplete="off" spellcheck="false" autocapitalize="off" maxlength="1024" required>
+            <button id="connect-feed" class="primary-button" type="submit">连接知乎</button>
+          </form>
+          <button id="reload-feed" class="secondary-button" type="button" hidden>重新读取</button>
+        </section>
+      </div>
+      <p id="announcement" class="sr-only" role="status"></p>
+    </section>
+
+    <aside class="aside">
+      <div class="about">
+        <div class="about-icon"><span class="pin" aria-hidden="true"></span></div>
+        <h2>投完看原题</h2>
+        <p>表态后可以直接读对应的知乎问题和回答。</p>
+        <p id="feed-source-note" class="about-note">正在读取知乎热榜。</p>
+      </div>
+      <section id="question-panel" class="question-panel" aria-labelledby="question-title" tabindex="-1" hidden>
+        <header class="question-header">
+          <p class="question-eyebrow">知乎问题</p>
+          <h2 id="question-title" class="question-title"></h2>
+          <p id="question-source-note" class="question-source-note" hidden></p>
+        </header>
+        <a id="question-image-link" class="question-image-link" target="_blank" rel="noopener noreferrer" hidden>
+          <img id="question-image" class="question-image" alt="" decoding="async" referrerpolicy="no-referrer">
+        </a>
+        <p id="question-summary" class="question-summary" hidden></p>
+        <section id="takeaway-sources" class="question-answers" aria-labelledby="takeaway-source-title" hidden>
+          <h3 id="takeaway-source-title">AI 看点与来源</h3>
+          <p id="takeaway-source-summary" class="question-summary"></p>
+          <ul id="takeaway-source-list" class="question-answer-list" aria-label="评论摘录"></ul>
+          <a id="takeaway-source-link" class="question-answer-link" target="_blank" rel="noopener noreferrer"></a>
+        </section>
+        <section id="question-answers" class="question-answers" aria-labelledby="question-answers-title">
+          <h3 id="question-answers-title"></h3>
+          <p id="question-answers-note" class="question-answers-note" hidden></p>
+          <ul id="question-answer-list" class="question-answer-list"></ul>
+        </section>
+        <div class="question-links">
+          <a id="question-open-link" class="question-open-link" target="_blank" rel="noopener noreferrer">去知乎看完整问题 <span aria-hidden="true">↗</span></a>
+          <a id="question-cover-link" class="question-cover-link" target="_blank" rel="noopener noreferrer" hidden></a>
+        </div>
+      </section>
+      <p id="privacy-note" class="privacy-note"><span aria-hidden="true">♧</span> 表态记录仅保存在当前浏览器</p>
+    </aside>
+  </main>
+</body>
+</html>

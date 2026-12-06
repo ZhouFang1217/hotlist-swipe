@@ -1,0 +1,63 @@
+{
+  "source": "preview",
+  "date": "2026-12-07",
+  "notice": "固定演示牌组，内容整理自可打开的知乎原文。",
+  "topics": [
+    {
+      "id": "460686191",
+      "title": "洗碗机真的有买的必要吗？",
+      "context": "从做饭频率、餐具尺寸和厨房空间，判断洗碗机能省下多少时间。",
+      "tone": "amber",
+      "question": {
+        "url": "https://www.zhihu.com/question/460686191",
+        "title": "洗碗机真的有买的必要吗？",
+        "summary": "从做饭频率、餐具尺寸和厨房空间，判断洗碗机能省下多少时间。",
+        "image": {
+          "url": "assets/dishwasher.jpg",
+          "alt": "厨房里装着餐具的洗碗机",
+          "label": "议题示意图"
+        },
+        "answersNote": "两条参考资料来自知乎上关于洗碗机的个人使用经验。",
+        "answers": [
+          {
+            "url": "https://zhuanlan.zhihu.com/p/264811352",
+            "author": "知乎专栏",
+            "title": "周末做饭也能用上洗碗机",
+            "summary": "即使主要在周末下厨，洗碗机也能减轻手洗餐具的负担。"
+          },
+          {
+            "url": "https://www.zhihu.com/question/438924211/answer/2646131643",
+            "author": "知乎相关回答",
+            "title": "摆放不便会让机器少用",
+            "summary": "预先清理残渣、摆放餐具和机器容量会影响实际使用频率。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "319757835",
+      "title": "为什么地铁不能运营到凌晨零点之后？",
+      "context": "深夜旅客需要交通工具，线路也要留出检修时段。",
+      "tone": "teal",
+      "question": {
+        "url": "https://www.zhihu.com/question/319757835",
+        "title": "为什么地铁不能运营到凌晨零点之后？",
+        "summary": "知乎用户从晚归需求、运营成本和夜间检修等角度讨论末班车时刻。",
+        "image": {
+          "url": "assets/metro.jpg",
+          "alt": "夜间行驶的轨道交通列车",
+          "label": "议题示意图"
+        },
+        "answersNote": "演示资料为同题回答的观点整理。",
+        "answers": [
+          {
+            "url": "https://www.zhihu.com/en/answer/659040359",
+            "author": "知乎回答",
+            "title": "延时还要留出检修窗口",
+            "summary": "安排地铁延时运营前，应先留足车辆检修和夜间施工的时间。"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f8f4">
+  <meta name="description" content="比较热榜一划的五套视觉和五种投票交互。">
+  <title>热榜一划 · 设计对比</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="gallery.css">
+  <link rel="stylesheet" href="themes.css">
+  <link rel="stylesheet" href="interactions.css">
+  <script src="interactions.js" defer></script>
+  <script src="gallery.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#live-preview">跳到试玩</a>
+  <header class="masthead">
+    <div class="page-width masthead-inner">
+      <a class="brand" href="../prototype/index.html" aria-label="打开热榜一划融合版">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
+        <span>热榜一划</span>
+      </a>
+      <div class="masthead-actions">
+        <button class="text-link" id="show-overview" type="button">并排看视觉 <span aria-hidden="true">↗</span></button>
+        <a class="fused-link" href="../prototype/index.html">试玩融合版 <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-width">
+    <header class="intro">
+      <div>
+        <h1>选一套你想做的。</h1>
+        <p>用同一道议题，试五套视觉和五种投票方式。两边可以任意搭配。</p>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <div class="options">
+        <section class="option-section" aria-labelledby="theme-heading">
+          <div class="section-heading">
+            <h2 id="theme-heading">视觉设计</h2>
+            <button class="text-link preview-jump" type="button" data-jump>去试玩 <span aria-hidden="true">↓</span></button>
+          </div>
+          <div class="theme-options" id="theme-options" role="group" aria-labelledby="theme-heading"></div>
+          <p class="theme-description" id="theme-description"></p>
+        </section>
+
+        <section class="option-section" aria-labelledby="mode-heading">
+          <div class="section-heading">
+            <h2 id="mode-heading">投票交互</h2>
+            <button class="text-link preview-jump" type="button" data-jump>去试玩 <span aria-hidden="true">↓</span></button>
+          </div>
+          <div class="mode-options" id="mode-options" role="group" aria-labelledby="mode-heading"></div>
+        </section>
+        <div class="selection-box">
+          <div>
+            <span class="selection-label">你正在试</span>
+            <p id="selection-label"></p>
+          </div>
+          <button class="copy-button" id="copy-selection" type="button">复制这个组合</button>
+        </div>
+        <p id="copy-status" class="copy-status" role="status"></p>
+      </div>
+
+      <section class="preview-panel" id="live-preview" aria-labelledby="preview-heading">
+        <header class="preview-panel-header">
+          <h2 id="preview-heading" tabindex="-1"><span aria-hidden="true"></span>试玩</h2>
+          <button class="text-link" id="reset-preview" type="button">重置试玩 <span aria-hidden="true">↺</span></button>
+        </header>
+        <div class="preview" id="phone-preview" data-theme="editorial" data-mode="swipe">
+          <header class="phone-header">
+            <span class="phone-brand">热榜一划</span>
+          </header>
+          <div class="phone-progress">
+            <p class="progress-caption"><span>今日议题</span><span id="step-count"></span></p>
+            <div class="progress-track" id="progress-track" aria-hidden="true"></div>
+          </div>
+          <div class="card-stage" id="card-stage">
+            <article class="topic-card" aria-labelledby="topic-title">
+              <div class="topic-media">
+                <img alt="" width="1150" height="479" draggable="false">
+                <span class="media-caption">AI 配图</span>
+              </div>
+              <div class="topic-body">
+                <p class="topic-kicker"></p>
+                <h3 class="topic-title" id="topic-title" tabindex="-1"></h3>
+                <p class="topic-summary"></p>
+                <a class="source-link" target="_blank" rel="noopener noreferrer">查看知乎原文 <span aria-hidden="true">↗</span></a>
+              </div>
+            </article>
+          </div>
+          <div class="interaction-slot" id="interaction-slot"></div>
+
+          <article class="result-card" id="result-card" aria-labelledby="result-heading" hidden>
+            <div class="result-summary">
+              <p class="result-kicker" id="result-kicker"></p>
+              <h3 class="result-heading" id="result-heading" tabindex="-1"></h3>
+              <p class="result-note" id="result-note"></p>
+              <div class="result-bar" aria-hidden="true"><span id="agree-bar"></span><span></span></div>
+              <div class="result-labels" id="result-labels"></div>
+              <a class="source-link" id="result-source" target="_blank" rel="noopener noreferrer">查看知乎原文 <span aria-hidden="true">↗</span></a>
+            </div>
+            <details class="result-evidence" id="result-evidence">
+              <summary><img src="../prototype/assets/liu-kanshan.png" width="28" height="36" alt="">刘看山的证据桌</summary>
+              <ul class="result-sources" id="result-sources"></ul>
+            </details>
+            <div class="result-actions">
+              <button class="preview-button secondary" id="revote" type="button">重新选</button>
+              <button class="preview-button primary" id="next-topic" type="button">下一张 <span aria-hidden="true">→</span></button>
+            </div>
+          </article>
+          <footer class="phone-foot" id="phone-foot">
+            <span>演示议题与样本</span>
+            <button type="button" id="skip-topic">跳过这题 <span aria-hidden="true">→</span></button>
+          </footer>
+        </div>
+      </section>
+    </div>
+
+    <footer class="gallery-footer">
+      <details>
+        <summary>设计参考</summary>
+        <p>参考内容的编排、表态节奏和控件可读性。页面中的议题、布局和视觉由本项目制作。</p>
+        <ul>
+          <li><a href="https://pudding.cool/" target="_blank" rel="noopener noreferrer">The Pudding</a> 的图文叙事</li>
+          <li><a href="https://www.theguardian.com/international" target="_blank" rel="noopener noreferrer">The Guardian</a> 的标题和频道层级</li>
+          <li><a href="https://tinder.com/faq/?lang=en" target="_blank" rel="noopener noreferrer">Tinder</a> 的左右滑方向反馈</li>
+          <li><a href="https://compdemocracy.org/participants/" target="_blank" rel="noopener noreferrer">Polis</a> 的赞同、反对和跳过</li>
+          <li><a href="https://developer.apple.com/design/human-interface-guidelines/sliders" target="_blank" rel="noopener noreferrer">Apple HIG</a> 的离散滑杆</li>
+          <li><a href="https://www.allsides.com/tools-services/mobile-app" target="_blank" rel="noopener noreferrer">AllSides</a> 的并列来源</li>
+          <li><a href="https://design-system.service.gov.uk/patterns/question-pages/" target="_blank" rel="noopener noreferrer">GOV.UK</a> 的逐步提问</li>
+        </ul>
+      </details>
+    </footer>
+  </main>
+
+  <dialog class="overview" id="overview" aria-labelledby="overview-heading">
+    <header class="overview-header">
+      <div>
+        <h2 id="overview-heading">五套视觉</h2>
+        <p>选一套带回试玩区。<span class="overview-scroll-hint">向左滑查看更多。</span></p>
+      </div>
+      <form method="dialog"><button class="copy-button" type="submit" autofocus>关闭</button></form>
+    </header>
+    <div class="overview-grid" id="overview-grid"></div>
+  </dialog>
+</body>
+</html>
